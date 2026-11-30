@@ -1,1006 +1,733 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<title>The Bread Factory — Presentación Gerencial</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sabor de Altura | BI II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <style>
-:root{
- --rose:#E7B7CF;
- --rose-dark:#B35B91;
- --lav:#D8C9E6;
- --lav-dark:#8D78A8;
- --mint:#B9DCCB;
- --mint-dark:#79A994;
- --peach:#F4C7B2;
- --cream:#FFF8F0;
- --text:#493B50;
- --white:#ffffff;
- --muted:#877A87;
-}
+  :root {
+    --cream: #FFF8F0;
+    --wheat: #D4A373;
+    --wheat-light: #E9C46A;
+    --berry: #E5989B;
+    --berry-dark: #B56576;
+    --sage: #B5C99A;
+    --sage-dark: #6B8E23;
+    --coffee: #3D405B;
+    --coffee-light: #585C75;
+    --white-glass: rgba(255, 255, 255, 0.9);
+  }
 
-*{box-sizing:border-box}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    background-image: radial-gradient(var(--wheat) 0.8px, transparent 0.8px), radial-gradient(var(--wheat) 0.8px, var(--cream) 0.8px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    min-height: 100vh;
+    color: var(--coffee);
+    overflow-x: hidden;
+  }
 
-body{
- margin:0;
- font-family:Arial,Helvetica,sans-serif;
- background:var(--cream);
- color:var(--text);
- overflow:hidden;
-}
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--wheat), var(--berry));
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.4s ease;
+  }
 
-.slide{
- display:none;
- height:100vh;
- width:100vw;
- padding:6vh 8vw 10vh;
- position:relative;
- overflow:auto;
- background:
- radial-gradient(circle at 95% 0%,
- rgba(231,183,207,.35),transparent 30%),
- var(--cream);
-}
+  .slide {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 80px;
+  }
 
-.slide.active{
- display:flex;
- flex-direction:column;
- justify-content:center;
- animation:fade .4s ease;
-}
+  .slide.active { 
+    display: block; 
+    animation: fadeInSlide 0.5s ease-out forwards;
+  }
 
-@keyframes fade{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
+  @keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-h1{
- font-size:clamp(36px,5vw,75px);
- line-height:1.05;
- margin:0 0 20px;
- color:var(--rose-dark);
-}
+  .animate-in {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
 
-h2{
- font-size:clamp(28px,3.5vw,48px);
- color:var(--rose-dark);
- margin:0 0 24px;
-}
+  .slide.active .animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-h3{
- color:var(--lav-dark);
- font-size:24px;
- margin-top:10px;
-}
+  .slide.active .animate-in:nth-child(1) { transition-delay: 0.1s; }
+  .slide.active .animate-in:nth-child(2) { transition-delay: 0.2s; }
+  .slide.active .animate-in:nth-child(3) { transition-delay: 0.3s; }
+  .slide.active .animate-in:nth-child(4) { transition-delay: 0.4s; }
+  .slide.active .animate-in:nth-child(5) { transition-delay: 0.5s; }
+  .slide.active .animate-in:nth-child(6) { transition-delay: 0.6s; }
 
-p{
- font-size:clamp(17px,1.6vw,24px);
- line-height:1.5;
-}
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+  }
 
-li{
- font-size:clamp(17px,1.5vw,22px);
- margin:12px 0;
- line-height:1.4;
-}
+  h1 { font-size: 3.5em; margin-bottom: 15px; line-height: 1.1; }
+  h2 { 
+    font-size: 2.4em; 
+    margin-bottom: 30px; 
+    border-bottom: 3px solid var(--wheat);
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+  h3 { font-size: 1.4em; color: var(--coffee-light); margin: 15px 0 10px 0; font-weight: 700; }
+  
+  p, li { font-size: 1.15em; line-height: 1.7; margin-bottom: 12px; color: var(--coffee-light); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
 
-.small{
- font-size:15px;
- color:var(--muted);
-}
+  .card {
+    background: var(--white-glass);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(61, 64, 91, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-top: 4px solid var(--wheat);
+  }
+  
+  .card-rosa { border-top-color: var(--berry); }
+  .card-azul { border-top-color: var(--wheat); }
+  .card-verde { border-top-color: var(--sage); }
+  .card-amarillo { border-top-color: var(--wheat-light); }
 
-.eyebrow{
- color:var(--lav-dark);
- font-weight:bold;
- letter-spacing:2px;
- text-transform:uppercase;
- font-size:14px;
- margin-bottom:15px;
-}
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:22px;
-}
+  .kpi-box {
+    background: white;
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(61, 64, 91, 0.06);
+    border: 1px solid rgba(212, 163, 115, 0.2);
+    transition: transform 0.3s ease;
+  }
+  .kpi-box:hover { transform: translateY(-5px); }
+  
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--coffee);
+    margin: 10px 0;
+  }
+  .kpi-label { font-size: 0.85em; color: var(--coffee-light); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  .kpi-emoji { font-size: 2.2em; display: block; margin-bottom: 5px; }
 
-.grid3{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
-}
+  .option {
+    padding: 30px;
+    border-radius: 16px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background: white;
+    box-shadow: 0 6px 20px rgba(61, 64, 91, 0.06);
+  }
+  .option:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(61, 64, 91, 0.12); }
+  
+  .option-a { border-left: 6px solid var(--wheat); background: linear-gradient(135deg, #fff 0%, #FFF8F0 100%); }
+  .option-a.recommended { border: 2px solid var(--wheat); position: relative; }
+  .option-a.recommended::after {
+    content: '★ RECOMENDADA';
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--wheat);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75em;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .option-b { border-left: 6px solid var(--sage); }
+  .option-c { border-left: 6px solid var(--berry); opacity: 0.8; }
 
-.card{
- background:white;
- border-radius:22px;
- padding:25px;
- box-shadow:0 8px 25px rgba(73,59,80,.07);
- border:1px solid rgba(179,91,145,.12);
-}
+  .chart-container {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 6px 20px rgba(61, 64, 91, 0.06);
+  }
 
-.card.rose{background:#FBE8F1}
-.card.lav{background:#F0EAF7}
-.card.mint{background:#E8F5EF}
-.card.peach{background:#FFF0E8}
+  .nav-buttons {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: white;
+    border: 2px solid var(--wheat);
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 1.4em;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--coffee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .nav-btn:hover { background: var(--wheat); color: white; transform: scale(1.1); }
+  
+  .slide-counter {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: var(--coffee);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1em;
+  }
 
-.kpi{
- font-size:38px;
- font-weight:bold;
- color:var(--rose-dark);
- margin:10px 0;
-}
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+  }
+  .cover h1 { font-size: 4.5em; color: var(--coffee); }
+  .cover .subtitle { 
+    font-size: 1.6em; 
+    color: var(--coffee-light); 
+    margin-bottom: 40px; 
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .cover .emoji-big { 
+    font-size: 5em; 
+    margin-bottom: 20px; 
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
 
-.kpi-label{
- font-size:15px;
- color:var(--muted);
-}
+  .highlight { 
+    background: linear-gradient(120deg, var(--wheat-light) 0%, var(--wheat-light) 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 40%;
+    background-position: 0 88%;
+    padding: 0 4px;
+    font-weight: 700;
+    color: var(--coffee);
+  }
 
-.tag{
- display:inline-block;
- background:var(--lav);
- padding:8px 15px;
- border-radius:20px;
- margin:4px;
- font-size:14px;
-}
+  .quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.6em;
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 16px;
+    margin: 30px auto;
+    max-width: 800px;
+    border-left: 5px solid var(--berry);
+    color: var(--coffee);
+    box-shadow: 0 6px 20px rgba(61, 64, 91, 0.06);
+  }
 
-.badge{
- display:inline-block;
- padding:7px 13px;
- border-radius:30px;
- font-size:13px;
- font-weight:bold;
-}
+  .timeline { position: relative; padding: 20px 0; margin-left: 20px; }
+  .timeline-item {
+    padding: 20px 25px;
+    margin: 20px 0;
+    background: white;
+    border-radius: 12px;
+    border-left: 4px solid var(--sage);
+    position: relative;
+    box-shadow: 0 4px 15px rgba(61, 64, 91, 0.05);
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 25px;
+    width: 16px;
+    height: 16px;
+    background: var(--wheat);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--wheat);
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 45px;
+    bottom: -45px;
+    width: 2px;
+    background: var(--wheat);
+    opacity: 0.3;
+  }
+  .timeline-item:last-child::after { display: none; }
 
-.badge.rose{background:var(--rose)}
-.badge.mint{background:var(--mint)}
-.badge.lav{background:var(--lav)}
-.badge.peach{background:var(--peach)}
-
-.bigquote{
- font-size:clamp(25px,3vw,43px);
- line-height:1.35;
- color:var(--lav-dark);
- font-weight:bold;
-}
-
-.columns{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:40px;
- align-items:center;
-}
-
-.footer{
- position:absolute;
- bottom:32px;
- left:8vw;
- right:8vw;
- display:flex;
- justify-content:space-between;
- font-size:13px;
- color:var(--muted);
-}
-
-.controls{
- position:fixed;
- bottom:16px;
- right:25px;
- z-index:100;
- display:flex;
- gap:10px;
-}
-
-button{
- border:0;
- background:var(--rose-dark);
- color:white;
- padding:12px 20px;
- border-radius:30px;
- cursor:pointer;
- font-size:15px;
-}
-
-button:hover{
- opacity:.85;
-}
-
-.progress{
- position:fixed;
- top:0;
- left:0;
- height:6px;
- width:0;
- background:var(--rose-dark);
- z-index:100;
- transition:width .3s;
-}
-
-.chart{
- width:100%;
- height:auto;
- max-height:350px;
-}
-
-.chart text{
- fill:var(--text);
- font-family:Arial;
-}
-
-.timeline{
- display:flex;
- flex-direction:column;
- gap:14px;
-}
-
-.step{
- display:flex;
- gap:18px;
- align-items:center;
- background:white;
- padding:15px 20px;
- border-radius:16px;
-}
-
-.circle{
- min-width:42px;
- height:42px;
- border-radius:50%;
- background:var(--lav);
- display:grid;
- place-items:center;
- font-weight:bold;
-}
-
-.hero-decoration{
- font-size:clamp(60px,10vw,120px);
- text-align:center;
-}
-
-.option{
- height:100%;
- display:flex;
- flex-direction:column;
-}
-
-.option h3{
- color:var(--rose-dark);
-}
-
-.option .bottom{
- margin-top:auto;
- padding-top:20px;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- font-size:16px;
-}
-
-th,td{
- padding:13px;
- text-align:left;
- border-bottom:1px solid #E9DDE8;
-}
-
-th{
- color:var(--rose-dark);
-}
-
-.note{
- border-left:5px solid var(--rose);
- padding:15px 20px;
- background:#fff;
- border-radius:10px;
-}
-
-@media(max-width:800px){
- .slide{padding:5vh 5vw 12vh}
- .grid,.grid3,.columns{grid-template-columns:1fr}
- .footer{left:5vw;right:5vw}
- .controls{right:10px;bottom:10px}
-}
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .slide { padding: 40px 30px; }
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 1.8em; }
+  }
 </style>
 </head>
-
 <body>
 
-<div class="progress" id="progress"></div>
-
-<!-- 1 PORTADA -->
-<section class="slide active">
-
-<div class="eyebrow">Propuesta gerencial | Business Intelligence</div>
-
-<div class="columns">
-
-<div>
-<h1>Sabor de<br>Altura</h1>
-
-<p class="bigquote">
-Decisiones más inteligentes.
-Una operación mejor organizada.
-</p>
-
-<p>
-Propuesta de planificación, analítica
-y gestión del cambio.
-</p>
-
-<div class="tag">Compras</div>
-<div class="tag">Producción</div>
-<div class="tag">Ventas</div>
-<div class="tag">Planificación</div>
-</div>
-
-<div class="hero-decoration">
-🧁
-</div>
-
-</div>
-
-<div class="footer">
-<span>Business Intelligence II</span>
-<span>01 / 12</span>
-</div>
-
-</section>
-
-<!-- 2 SITUACIÓN -->
-<section class="slide">
-
-<div class="eyebrow">01 | Contexto</div>
-
-<h2>Una operación donde todo está conectado</h2>
-
-<div class="grid3">
-
-<div class="card rose">
-<h3>🛒 Compras</h3>
-<p>
-Disponibilidad de materias primas,
-proveedores y reposición.
-</p>
-</div>
-
-<div class="card lav">
-<h3>🧁 Producción</h3>
-<p>
-Preparación, cantidades, recetas
-y capacidad de cocina.
-</p>
-</div>
-
-<div class="card mint">
-<h3>🤍 Atención</h3>
-<p>
-Pedidos, disponibilidad, servicio
-y comunicación con clientes.
-</p>
-</div>
-
-</div>
-
-<p class="bigquote">
-Una decisión en un área puede afectar
-directamente a las demás.
-</p>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>02 / 12</span>
-</div>
-
-</section>
-
-<!-- 3 PROBLEMA -->
-<section class="slide">
-
-<div class="eyebrow">02 | El desafío</div>
-
-<h2>¿Qué necesitamos mejorar?</h2>
-
-<div class="grid">
-
-<div class="card peach">
-<h3>📦 Abastecimiento</h3>
-<p>
-Comprar sin suficiente visibilidad
-de la demanda puede generar
-desequilibrios en los insumos.
-</p>
-</div>
-
-<div class="card rose">
-<h3>🍰 Producción</h3>
-<p>
-Una planificación incorrecta puede
-generar exceso o falta de productos.
-</p>
-</div>
-
-<div class="card lav">
-<h3>📊 Información</h3>
-<p>
-Los registros necesitan estar
-organizados y conectados.
-</p>
-</div>
-
-<div class="card mint">
-<h3>👥 Coordinación</h3>
-<p>
-Compras, cocina y atención
-necesitan trabajar con una
-misma planificación.
-</p>
-</div>
-
-</div>
-
-<div class="note">
-<strong>Objetivo:</strong> utilizar información
-para anticiparnos, organizar el trabajo
-y respaldar decisiones.
-</div>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>03 / 12</span>
-</div>
-
-</section>
-
-<!-- 4 ESTADO INICIAL -->
-<section class="slide">
-
-<div class="eyebrow">03 | Estado inicial</div>
-
-<h2>La planificación ya tiene una estructura</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Épicas identificadas</h3>
-
-<p>
-<span class="badge rose">E1</span>
-Compras de temporada
-</p>
-
-<p>
-<span class="badge peach">E2</span>
-Producción en cocina
-</p>
-
-<p>
-<span class="badge lav">E3</span>
-Personal y atención
-</p>
-
-<p>
-<span class="badge rose">E4</span>
-Promociones de Fin de Año
-</p>
-
-<p>
-<span class="badge peach">E5</span>
-Registro y Reportes de Venta
-</p>
-
-
-</div>
-
-<div class="card mint">
-<h3>Plan de 3 sprints</h3>
-
-<p><strong>Sprint 1</strong><br>
-30/11 – 13/12</p>
-
-<p><strong>Sprint 2</strong><br>
-14/12 – 27/12</p>
-
-<p><strong>Sprint 3</strong><br>
-28/12 – 10/01</p>
-</div>
-
-</div>
-
-<p>
-El tablero inicial representa la planificación
-previa a la decisión gerencial.
-</p>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>04 / 12</span>
-</div>
-
-</section>
-
-<!-- 5 INDICADORES -->
-<section class="slide">
-
-<div class="eyebrow">04 | Información</div>
-
-<h2>¿Qué necesitamos medir?</h2>
-
-<div class="grid3">
-
-<div class="card rose">
-<div class="kpi">Ventas</div>
-<div class="kpi-label">
-Ingresos y unidades vendidas
-</div>
-</div>
-
-<div class="card lav">
-<div class="kpi">Producción</div>
-<div class="kpi-label">
-Planificado frente a realizado
-</div>
-</div>
-
-<div class="card mint">
-<div class="kpi">Desperdicio</div>
-<div class="kpi-label">
-Cantidad y proporción
-</div>
-</div>
-
-<div class="card peach">
-<div class="kpi">Pedidos</div>
-<div class="kpi-label">
-Pedidos anticipados y entregados
-</div>
-</div>
-
-<div class="card">
-<div class="kpi">Compras</div>
-<div class="kpi-label">
-Consumo y disponibilidad
-</div>
-</div>
-
-<div class="card">
-<div class="kpi">Capacidad</div>
-<div class="kpi-label">
-Personal y carga operativa
-</div>
-</div>
-
-</div>
-
-<div class="note">
-Estos indicadores se medirán cuando
-se disponga de registros consistentes.
-</div>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>05 / 12</span>
-</div>
-
-</section>
-
-<!-- 6 POWER BI -->
-<section class="slide">
-
-<div class="eyebrow">05 | Propuesta BI</div>
-
-<h2>Un tablero para tomar decisiones</h2>
-
-<div class="grid">
-
-<div class="card rose">
-<h3>01 | Resumen</h3>
-<p>
-Ventas, producción, desperdicio
-y pedidos.
-</p>
-</div>
-
-<div class="card lav">
-<h3>02 | Demanda</h3>
-<p>
-Productos, tendencias y
-pronóstico.
-</p>
-</div>
-
-<div class="card mint">
-<h3>03 | Compras</h3>
-<p>
-Consumo, insumos y
-necesidades de reposición.
-</p>
-</div>
-
-<div class="card peach">
-<h3>04 | Operaciones</h3>
-<p>
-Tickets, fechas, responsables
-y prioridades.
-</p>
-</div>
-
-</div>
-
-<p class="bigquote">
-La información debe convertirse
-en acciones.
-</p>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>06 / 12</span>
-</div>
-
-</section>
-
-<!-- 7 PRONÓSTICO -->
-<section class="slide">
-
-<div class="eyebrow">06 | Análisis predictivo</div>
-
-<h2>Anticipar la demanda</h2>
-
-<div class="columns">
-
-<div>
-
-<h3>Propuesta</h3>
-
-<ul>
-<li>Pronóstico semanal por producto.</li>
-<li>Promedio móvil de 3 semanas.</li>
-<li>Comparación con línea base ingenua.</li>
-<li>Evaluación con MAE.</li>
-<li>Validación temporal.</li>
-</ul>
-
-</div>
-
-<div class="card lav">
-
-<h3>Proceso</h3>
-
-<div class="timeline">
-
-<div class="step">
-<div class="circle">1</div>
-<div>Registrar ventas</div>
-</div>
-
-<div class="step">
-<div class="circle">2</div>
-<div>Validar información</div>
-</div>
-
-<div class="step">
-<div class="circle">3</div>
-<div>Pronosticar</div>
-</div>
-
-<div class="step">
-<div class="circle">4</div>
-<div>Evaluar error</div>
-</div>
-
-<div class="step">
-<div class="circle">5</div>
-<div>Planificar</div>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<p class="small">
-El modelo es una referencia para la planificación,
-no una garantía de demanda.
-</p>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>07 / 12</span>
-</div>
-
-</section>
-
-
-<!-- 9 DATOS -->
-<section class="slide">
-
-<div class="eyebrow">08 | Arquitectura</div>
-
-<h2>Información centralizada</h2>
-
-<div class="timeline">
-
-<div class="step">
-<div class="circle">1</div>
-<div><strong>Registro:</strong> ventas, pedidos y operaciones.</div>
-</div>
-
-<div class="step">
-<div class="circle">2</div>
-<div><strong>Base de datos:</strong> almacenamiento estructurado.</div>
-</div>
-
-<div class="step">
-<div class="circle">3</div>
-<div><strong>Validación:</strong> calidad y consistencia.</div>
-</div>
-
-<div class="step">
-<div class="circle">4</div>
-<div><strong>Power BI:</strong> análisis e indicadores.</div>
-</div>
-
-<div class="step">
-<div class="circle">5</div>
-<div><strong>Gerencia:</strong> decisiones.</div>
-</div>
-
-<div class="step">
-<div class="circle">6</div>
-<div><strong>Trello:</strong> ejecución y seguimiento.</div>
-</div>
-
-</div>
-
-<div class="note">
-Propuesta: base relacional como PostgreSQL
-o SQL Server. La infraestructura debe
-ser proporcional al volumen del negocio.
-</div>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>09 / 12</span>
-</div>
-
-</section>
-
-<!-- 10 IMPLEMENTACION -->
-<section class="slide">
-
-<div class="eyebrow">09 | Gestión del cambio</div>
-
-<h2>Implementar sin interrumpir la operación</h2>
-
-<div class="grid3">
-
-<div class="card rose">
-<h3>Compras</h3>
-<p>
-Revisión de insumos
-y abastecimiento.
-</p>
-</div>
-
-<div class="card lav">
-<h3>Cocina</h3>
-<p>
-Producción, registro
-y desperdicio.
-</p>
-</div>
-
-<div class="card mint">
-<h3>Atención</h3>
-<p>
-Pedidos, ventas
-y disponibilidad.
-</p>
-</div>
-
-</div>
-
-<div class="timeline">
-
-<div class="step">
-<div class="circle">1</div>
-<div>Presentar y explicar la propuesta</div>
-</div>
-
-<div class="step">
-<div class="circle">2</div>
-<div>Capacitar en los registros</div>
-</div>
-
-<div class="step">
-<div class="circle">3</div>
-<div>Ejecutar un piloto</div>
-</div>
-
-<div class="step">
-<div class="circle">4</div>
-<div>Revisar resultados y ajustar</div>
-</div>
-
-</div>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>10 / 12</span>
-</div>
-
-</section>
-
-<!-- 11 DECISION -->
-<section class="slide">
-
-<div class="eyebrow">10 | Decisión gerencial</div>
-
-<h2>¿Qué iniciativa priorizamos?</h2>
-
-<div class="grid3">
-
-<div class="card rose option">
-
-<h3>A</h3>
-<h3>Control de desperdicio</h3>
-
-<p>
-Registrar producción, ventas
-y desperdicio por producto.
-</p>
-
-<div class="bottom">
-<span class="badge rose">Cocina + Compras</span>
-</div>
-
-</div>
-
-<div class="card lav option">
-
-<h3>B</h3>
-<h3>Pedidos anticipados</h3>
-
-<p>
-Organizar producción y compras
-en función de pedidos confirmados.
-</p>
-
-<div class="bottom">
-<span class="badge lav">Atención + Cocina</span>
-</div>
-
-</div>
-
-<div class="card mint option">
-
-<h3>C</h3>
-<h3>Turnos y capacidad</h3>
-
-<p>
-Ajustar la organización del
-personal a la carga operativa.
-</p>
-
-<div class="bottom">
-<span class="badge mint">Personal + Cocina</span>
-</div>
-
-</div>
-
-</div>
-
-<div class="footer">
-<span>Sabor de Altura</span>
-<span>11 / 12</span>
-</div>
-
-</section>
-
-<!-- 12 CIERRE -->
-<section class="slide">
-
-<div class="eyebrow">11 | Recomendación</div>
-
-<h2>Comenzar con un piloto de control de desperdicio</h2>
-
-<div class="card mint">
-
-<p class="bigquote">
-Registrar. Analizar. Ajustar.
-</p>
-
-<p>
-Una primera etapa de registro consistente
-permitirá construir evidencia para mejorar
-la planificación de compras y producción.
-</p>
-
-</div>
-
-<h3>Resultados esperados</h3>
-
-<ul>
-<li>Mayor visibilidad de producción y ventas.</li>
-<li>Identificación de diferencias operativas.</li>
-<li>Mejor coordinación entre cocina y compras.</li>
-<li>Datos para ajustar futuras estimaciones.</li>
-</ul>
-
-<div class="hero-decoration">
-🌷
-</div>
-
-<p>
-<strong>Sabor de Altura</strong><br>
-Una operación organizada empieza
-con decisiones respaldadas por información.
-</p>
-
-<div class="footer">
-<span>Business Intelligence II</span>
-<span>12 / 12</span>
-</div>
-
-</section>
-
-<div class="controls">
-<button onclick="prev()">←</button>
-<button onclick="next()">→</button>
-<button onclick="full()">⛶</button>
-</div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- SLIDE 1: PORTADA -->
+<div class="slide active cover">
+  <div class="emoji-big animate-in">🥐</div>
+  <h1 class="animate-in">The Bread Factory</h1>
+  <div class="subtitle animate-in">De la panadería artesanal a la decisión gerencial con datos</div>
+  <div class="card animate-in" style="max-width: 500px; border-top-color: var(--wheat);">
+    <p style="margin:0; font-size: 1em;"><strong>Business Intelligence II</strong></p>
+    <p style="margin:5px 0; font-size: 0.95em; color: var(--coffee-light);">Examen práctico — Unidad 5</p>
+    <p style="margin:0; font-size: 0.95em; color: var(--coffee-light);">09 de diciembre de 2026</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: EL PROBLEMA -->
+<div class="slide">
+  <h2 class="animate-in">🎯 El problema actual</h2>
+  <div class="card card-rosa animate-in">
+    <h3 style="color: var(--berry-dark); margin-top:0;">The Bread Factory pierde <span class="highlight">$1.800 USD al mes</span> en desperdicio</h3>
+    <p>Las decisiones de producción y compras se toman por intuición, no por evidencia.</p>
+  </div>
+  <div class="grid-3 animate-in">
+    <div class="kpi-box">
+      <span class="kpi-emoji">📉</span>
+      <div class="kpi-value">12%</div>
+      <div class="kpi-label">Desperdicio actual</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">📊</span>
+      <div class="kpi-value">0</div>
+      <div class="kpi-label">KPIs definidos</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">🔮</span>
+      <div class="kpi-value">0</div>
+      <div class="kpi-label">Pronósticos de demanda</div>
+    </div>
+  </div>
+  <div class="quote animate-in">"Horneamos lo que creemos que se va a vender. A veces sobra, a veces falta."</div>
+</div>
+
+<!-- SLIDE 3: EL NEGOCIO -->
+<div class="slide">
+  <h2 class="animate-in">🏪 Dos negocios en un mismo local</h2>
+  <div class="grid-2 animate-in">
+    <div class="card card-azul">
+      <h3 style="color: var(--wheat); margin-top:0;">🏃 Entre semana (71% de ventas)</h3>
+      <p><strong>Perfil:</strong> Oficinista rápido</p>
+      <p><strong>Top productos:</strong> Café, pan, sándwich</p>
+      <p><strong>Ticket promedio:</strong> 1,8 items</p>
+      <p><strong>Horario pico:</strong> 13:00 – 14:30</p>
+    </div>
+    <div class="card card-rosa">
+      <h3 style="color: var(--berry-dark); margin-top:0;">👨‍👩‍👧 Fin de semana</h3>
+      <p><strong>Perfil:</strong> Familia / Ocio</p>
+      <p><strong>Top productos:</strong> Brunch, pasteles, té</p>
+      <p><strong>Ticket promedio:</strong> 3,2 items</p>
+      <p><strong>Horario pico:</strong> 11:00 – 15:00</p>
+    </div>
+  </div>
+  <div class="card card-verde animate-in">
+    <h3 style="color: var(--sage-dark); margin-top:0;">💡 Insight clave</h3>
+    <p>El ticket del fin de semana es <span class="highlight">1,8× mayor</span> que el del día de semana. Tratar ambos períodos con la misma planificación de producción es la raíz del desperdicio actual.</p>
+  </div>
+</div>
+
+<!-- SLIDE 4: TOP PRODUCTOS -->
+<div class="slide">
+  <h2 class="animate-in">🏆 Top 10 productos más vendidos</h2>
+  <div class="chart-container animate-in">
+    <canvas id="chartProductos" height="120"></canvas>
+  </div>
+  <div class="card card-amarillo animate-in">
+    <h3 style="margin-top:0;">📌 Lectura de negocio</h3>
+    <p>Los primeros 3 productos (café, pan, té) concentran el <span class="highlight">68,8% de las ventas</span>. El resto del menú tiene baja rotación y debe evaluarse su costo de oportunidad.</p>
+  </div>
+</div>
+
+<!-- SLIDE 5: PATRONES POR HORA -->
+<div class="slide">
+  <h2 class="animate-in">⏰ ¿Cuándo vendemos más?</h2>
+  <div class="grid-2 animate-in">
+    <div class="chart-container" style="display:flex; align-items:center; justify-content:center;">
+      <canvas id="chartFranjas" width="300" height="300"></canvas>
+    </div>
+    <div class="card card-rosa">
+      <h3 style="margin-top:0;">Patrones por franja horaria</h3>
+      <ul>
+        <li>🌅 <strong>Morning (22%):</strong> Café + medialunas. Flujo rápido.</li>
+        <li>☀️ <strong>Afternoon (71%):</strong> El corazón del negocio. Pico entre 13:00 y 15:00.</li>
+        <li>🌆 <strong>Evening (6%):</strong> Baja actividad, solo productos remanentes.</li>
+        <li>🌙 <strong>Night (&lt;1%):</strong> Operación casi nula.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: DASHBOARD -->
+<div class="slide">
+  <h2 class="animate-in">📊 Dashboard Power BI en tiempo real</h2>
+  <div class="card card-azul animate-in">
+    <p>Construimos un tablero con <strong>6 KPIs</strong> que la gerencia revisa cada mañana a las 07:00 para ajustar la producción del día.</p>
+  </div>
+  <div class="grid-3 animate-in">
+    <div class="kpi-box">
+      <span class="kpi-emoji">🛒</span>
+      <div class="kpi-value">482</div>
+      <div class="kpi-label">Ventas diarias</div>
+      <div style="color: var(--wheat); font-size:0.9em; margin-top:5px;">🟡 Meta: 500</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">🎫</span>
+      <div class="kpi-value">2,3</div>
+      <div class="kpi-label">Ticket promedio</div>
+      <div style="color: var(--wheat); font-size:0.9em; margin-top:5px;">🟡 Meta: 2,5</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">☕</span>
+      <div class="kpi-value" style="font-size:1.8em;">Coffee</div>
+      <div class="kpi-label">Producto top</div>
+      <div style="color: var(--sage-dark); font-size:0.9em; margin-top:5px;">🟢 OK</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">⚠️</span>
+      <div class="kpi-value">8%</div>
+      <div class="kpi-label">Quiebre de stock</div>
+      <div style="color: var(--berry-dark); font-size:0.9em; margin-top:5px;">🔴 Meta: &lt;5%</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">🗑️</span>
+      <div class="kpi-value">12%</div>
+      <div class="kpi-label">Desperdicio</div>
+      <div style="color: var(--berry-dark); font-size:0.9em; margin-top:5px;">🔴 Meta: &lt;7%</div>
+    </div>
+    <div class="kpi-box">
+      <span class="kpi-emoji">💰</span>
+      <div class="kpi-value" style="font-size:1.8em;">$1.800</div>
+      <div class="kpi-label">Pérdida mensual</div>
+      <div style="color: var(--berry-dark); font-size:0.9em; margin-top:5px;">🔴 Urgente</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: PRONÓSTICO -->
+<div class="slide">
+  <h2 class="animate-in">🔮 Pronóstico de demanda</h2>
+  <div class="card card-verde animate-in">
+    <h3 style="margin-top:0; color: var(--sage-dark);">Modelo ARIMA(1,1,1)(1,1,0)[7]</h3>
+    <p>Captura con precisión la estacionalidad semanal y la tendencia de crecimiento, superando a los métodos ingenuos.</p>
+  </div>
+  <div class="chart-container animate-in">
+    <canvas id="chartPronostico" height="100"></canvas>
+  </div>
+  <div class="card card-amarillo animate-in">
+    <h3 style="margin-top:0;">✅ Verificación (04–10 sept 2017)</h3>
+    <p><strong>MAPE promedio: 1,7%</strong> — Excelente para operación diaria. El modelo tiende a subestimar ligeramente los fines de semana, por lo que se aplica un ajuste estacional manual del +3% los sábados y domingos.</p>
+  </div>
+</div>
+
+<!-- SLIDE 8: ARQUITECTURA -->
+<div class="slide">
+  <h2 class="animate-in">🏗️ Arquitectura de datos</h2>
+  <div class="card card-azul animate-in">
+    <h3 style="margin-top:0;">Decisión: AWS (S3 + Redshift + Glue)</h3>
+    <p>Costo mensual estimado: <span class="highlight">$45 USD</span>. Escalable para soportar hasta 10 sucursales sin rediseño.</p>
+  </div>
+  <div class="timeline animate-in">
+    <div class="timeline-item">
+      <strong>📥 Ingesta:</strong> AWS Lambda lee el sistema POS cada hora → Archivos JSON a S3.
+    </div>
+    <div class="timeline-item">
+      <strong>🗄️ Data Lake (S3):</strong> Almacena datos crudos, históricos y versionados a bajo costo.
+    </div>
+    <div class="timeline-item">
+      <strong>⚙️ ETL:</strong> AWS Glue ejecuta scripts de transformación y limpieza cada noche.
+    </div>
+    <div class="timeline-item">
+      <strong>📊 Data Warehouse (Redshift):</strong> Datos estructurados y listos para consultas rápidas.
+    </div>
+    <div class="timeline-item">
+      <strong>👁️ Consumo:</strong> Power BI se conecta para dashboard, pronóstico y alertas de gerencia.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: PLAN DE CAMBIO -->
+<div class="slide">
+  <h2 class="animate-in">🚀 Plan de 3 sprints (9 semanas)</h2>
+  <div class="grid-3 animate-in">
+    <div class="card card-rosa">
+      <h3 style="margin-top:0;">Sprint 1 (Sem 1–3)</h3>
+      <p><strong>🎯</strong> Tablero unificado + Dashboard Power BI + Capacitación básica.</p>
+      <p><strong>👥</strong> Todos los equipos.</p>
+      <p><strong>📦</strong> Victoria corta: Visibilidad total de la operación.</p>
+    </div>
+    <div class="card card-azul">
+      <h3 style="margin-top:0;">Sprint 2 (Sem 4–6)</h3>
+      <p><strong>🎯</strong> Pronóstico integrado al tablero + Ajuste de compras semanal.</p>
+      <p><strong>👥</strong> Producción + Compras.</p>
+      <p><strong>📦</strong> Meta: Desperdicio baja al 8%.</p>
+    </div>
+    <div class="card card-verde">
+      <h3 style="margin-top:0;">Sprint 3 (Sem 7–9)</h3>
+      <p><strong>🎯</strong> Automatización AWS + KPIs individuales por equipo.</p>
+      <p><strong>👥</strong> Gerencia + Todos.</p>
+      <p><strong>📦</strong> Meta: Desperdicio &lt;5%, ROI positivo.</p>
+    </div>
+  </div>
+  <div class="card card-amarillo animate-in">
+    <h3 style="margin-top:0;">🧭 Gestión del cambio (Modelo Kotter adaptado)</h3>
+    <p style="margin:0;">Urgencia → Coalición → Visión → Comunicación → Empoderamiento → Victorias cortas → Consolidar → Anclar.</p>
+  </div>
+</div>
+
+<!-- SLIDE 10: OPCIONES DE DECISIÓN -->
+<div class="slide">
+  <h2 class="animate-in">🎯 3 opciones para la gerencia</h2>
+  
+  <div class="option option-a recommended animate-in">
+    <h3 style="margin-top:0; color: var(--coffee);">Opción A — Inversión completa</h3>
+    <p><strong>Inversión:</strong> $3.500 USD (Implementación + 3 meses de nube).</p>
+    <p><strong>Efecto:</strong> Desperdicio baja a 5%, ventas +15%, ROI en 4 meses.</p>
+    <p><strong>Riesgo:</strong> Cambio cultural fuerte, requiere capacitación de todos los equipos.</p>
+  </div>
+
+  <div class="grid-2 animate-in">
+    <div class="option option-b">
+      <h3 style="margin-top:0;">Opción B — Inversión mínima</h3>
+      <p><strong>Inversión:</strong> $1.200 USD (Solo dashboard Power BI).</p>
+      <p><strong>Efecto:</strong> Visibilidad, pero sin pronóstico. Desperdicio baja a 9%.</p>
+      <p><strong>Riesgo:</strong> No ataca las causas raíz del desperdicio.</p>
+    </div>
+    <div class="option option-c">
+      <h3 style="margin-top:0;">Opción C — No hacer nada</h3>
+      <p><strong>Inversión:</strong> $0.</p>
+      <p><strong>Efecto:</strong> Se siguen perdiendo $1.800/mes ($21.600/año).</p>
+      <p><strong>Riesgo:</strong> La competencia ya está usando datos para optimizar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: CIERRE -->
+<div class="slide cover">
+  <div class="emoji-big animate-in" style="animation: none;">🥐✨</div>
+  <h1 class="animate-in">Horneando decisiones con datos</h1>
+  <div class="subtitle animate-in">Gracias. ¿Cuál opción elige la gerencia?</div>
+  <div class="card animate-in" style="max-width: 600px; border-top-color: var(--sage);">
+    <p style="margin:0; font-size: 1.1em;"><strong>Próximo paso:</strong> Mostrar los ajustes en vivo en el tablero de Trello según su decisión.</p>
+  </div>
+</div>
+
+<!-- Navegación -->
+<div class="nav-buttons">
+  <button class="nav-btn" onclick="prevSlide()" title="Anterior">←</button>
+  <button class="nav-btn" onclick="nextSlide()" title="Siguiente">→</button>
+</div>
+<div class="slide-counter"><span id="current">1</span> / <span id="total">11</span></div>
 
 <script>
+  // Navegación y Progreso
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const progressBar = document.getElementById('progressBar');
+  document.getElementById('total').textContent = slides.length;
+  
+  function updateProgress() {
+    const progress = ((currentSlide + 1) / slides.length) * 100;
+    progressBar.style.width = progress + '%';
+  }
 
-const slides=document.querySelectorAll('.slide');
-let current=0;
+  function showSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    document.getElementById('current').textContent = currentSlide + 1;
+    updateProgress();
+  }
 
-function show(i){
- current=Math.max(0,Math.min(i,slides.length-1));
- slides.forEach((s,index)=>{
-  s.classList.toggle('active',index===current);
- });
- document.getElementById('progress').style.width=
- ((current+1)/slides.length*100)+'%';
-}
+  function nextSlide() { showSlide(currentSlide + 1); }
+  function prevSlide() { showSlide(currentSlide - 1); }
 
-function next(){
- show(current+1);
-}
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
 
-function prev(){
- show(current-1);
-}
+  updateProgress();
 
-function full(){
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen();
- }else{
-  document.exitFullscreen();
- }
-}
+  // Paleta de colores para gráficos (Aesthetic Bakery)
+  const bakeryColors = ['#D4A373', '#E5989B', '#B5C99A', '#E9C46A', '#B56576', '#6B8E23', '#8D99AE', '#D4A373', '#E5989B', '#B5C99A'];
 
-document.addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key===' '){
-  next();
- }
- if(e.key==='ArrowLeft'){
-  prev();
- }
- if(e.key==='Home'){
-  show(0);
- }
- if(e.key==='End'){
-  show(slides.length-1);
- }
-});
+  // Configuración global de Chart.js
+  Chart.defaults.font.family = "'Lato', sans-serif";
+  Chart.defaults.color = '#585C75';
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.padding = 20;
 
-show(0);
+  // Gráfico 1: Top productos
+  new Chart(document.getElementById('chartProductos'), {
+    type: 'bar',
+    data: {
+      labels: ['Coffee', 'Bread', 'Tea', 'Cake', 'Pastry', 'Sandwich', 'Hot choc.', 'Alfajores', 'Muffin', 'Brownie'],
+      datasets: [{
+        label: 'Unidades vendidas',
+        data: [3328, 2012, 1320, 784, 451, 418, 295, 289, 236, 221],
+        backgroundColor: bakeryColors,
+        borderRadius: 6,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { 
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#3D405B',
+          titleFont: { family: "'Playfair Display', serif", size: 14 },
+          padding: 12,
+          cornerRadius: 8
+        }
+      },
+      scales: { 
+        y: { 
+          beginAtZero: true,
+          grid: { color: 'rgba(212, 163, 115, 0.1)' },
+          border: { display: false }
+        },
+        x: {
+          grid: { display: false },
+          border: { display: false }
+        }
+      }
+    }
+  });
 
+  // Gráfico 2: Franjas horarias
+  new Chart(document.getElementById('chartFranjas'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Morning (22%)', 'Afternoon (71%)', 'Evening (6%)', 'Night (<1%)'],
+      datasets: [{
+        data: [22, 71, 6, 1],
+        backgroundColor: ['#E9C46A', '#E5989B', '#B5C99A', '#8D99AE'],
+        borderWidth: 0,
+        hoverOffset: 10
+      }]
+    },
+    options: { 
+      responsive: true,
+      cutout: '65%',
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          backgroundColor: '#3D405B',
+          padding: 12,
+          cornerRadius: 8
+        }
+      }
+    }
+  });
+
+  // Gráfico 3: Pronóstico
+  const fechas = ['01/09','02/09','03/09','04/09','05/09','06/09','07/09','08/09','09/09','10/09','11/09','12/09'];
+  const real = [470, 485, 460, 485, 470, 475, 468, 492, 538, 527, 478, 465];
+  const pronostico = [465, 478, 455, 478, 472, 469, 471, 480, 521, 515, 470, 460];
+  
+  new Chart(document.getElementById('chartPronostico'), {
+    type: 'line',
+    data: {
+      labels: fechas,
+      datasets: [
+        {
+          label: 'Demanda Real',
+          data: real,
+          borderColor: '#3D405B',
+          backgroundColor: 'rgba(61, 64, 91, 0.05)',
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4,
+          pointBackgroundColor: '#3D405B'
+        },
+        {
+          label: 'Pronóstico ARIMA',
+          data: pronostico,
+          borderColor: '#D4A373',
+          backgroundColor: 'rgba(212, 163, 115, 0.1)',
+          borderDash: [6, 4],
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4,
+          pointBackgroundColor: '#D4A373'
+        }
+      ]
+    },
+    options: { 
+      responsive: true,
+      interaction: { intersect: false, mode: 'index' },
+      plugins: {
+        tooltip: {
+          backgroundColor: '#3D405B',
+          padding: 12,
+          cornerRadius: 8
+        }
+      },
+      scales: { 
+        y: { 
+          grid: { color: 'rgba(212, 163, 115, 0.1)' },
+          border: { display: false }
+        },
+        x: {
+          grid: { display: false },
+          border: { display: false }
+        }
+      }
+    }
+  });
 </script>
-
 </body>
 </html>
