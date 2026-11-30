@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor de Altura | BI II</title>
+
+<style>
+:root{
+ --rose:#E7B7CF;
+ --rose-dark:#B35B91;
+ --lav:#D8C9E6;
+ --lav-dark:#8D78A8;
+ --mint:#B9DCCB;
+ --mint-dark:#79A994;
+ --peach:#F4C7B2;
+ --cream:#FFF8F0;
+ --text:#493B50;
+ --white:#ffffff;
+ --muted:#877A87;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--cream);
+ color:var(--text);
+ overflow:hidden;
+}
+
+.slide{
+ display:none;
+ height:100vh;
+ width:100vw;
+ padding:6vh 8vw 10vh;
+ position:relative;
+ overflow:auto;
+ background:
+ radial-gradient(circle at 95% 0%,
+ rgba(231,183,207,.35),transparent 30%),
+ var(--cream);
+}
+
+.slide.active{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ animation:fade .4s ease;
+}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+ font-size:clamp(36px,5vw,75px);
+ line-height:1.05;
+ margin:0 0 20px;
+ color:var(--rose-dark);
+}
+
+h2{
+ font-size:clamp(28px,3.5vw,48px);
+ color:var(--rose-dark);
+ margin:0 0 24px;
+}
+
+h3{
+ color:var(--lav-dark);
+ font-size:24px;
+ margin-top:10px;
+}
+
+p{
+ font-size:clamp(17px,1.6vw,24px);
+ line-height:1.5;
+}
+
+li{
+ font-size:clamp(17px,1.5vw,22px);
+ margin:12px 0;
+ line-height:1.4;
+}
+
+.small{
+ font-size:15px;
+ color:var(--muted);
+}
+
+.eyebrow{
+ color:var(--lav-dark);
+ font-weight:bold;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ font-size:14px;
+ margin-bottom:15px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;
+}
+
+.grid3{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
+}
+
+.card{
+ background:white;
+ border-radius:22px;
+ padding:25px;
+ box-shadow:0 8px 25px rgba(73,59,80,.07);
+ border:1px solid rgba(179,91,145,.12);
+}
+
+.card.rose{background:#FBE8F1}
+.card.lav{background:#F0EAF7}
+.card.mint{background:#E8F5EF}
+.card.peach{background:#FFF0E8}
+
+.kpi{
+ font-size:38px;
+ font-weight:bold;
+ color:var(--rose-dark);
+ margin:10px 0;
+}
+
+.kpi-label{
+ font-size:15px;
+ color:var(--muted);
+}
+
+.tag{
+ display:inline-block;
+ background:var(--lav);
+ padding:8px 15px;
+ border-radius:20px;
+ margin:4px;
+ font-size:14px;
+}
+
+.badge{
+ display:inline-block;
+ padding:7px 13px;
+ border-radius:30px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.badge.rose{background:var(--rose)}
+.badge.mint{background:var(--mint)}
+.badge.lav{background:var(--lav)}
+.badge.peach{background:var(--peach)}
+
+.bigquote{
+ font-size:clamp(25px,3vw,43px);
+ line-height:1.35;
+ color:var(--lav-dark);
+ font-weight:bold;
+}
+
+.columns{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:40px;
+ align-items:center;
+}
+
+.footer{
+ position:absolute;
+ bottom:32px;
+ left:8vw;
+ right:8vw;
+ display:flex;
+ justify-content:space-between;
+ font-size:13px;
+ color:var(--muted);
+}
+
+.controls{
+ position:fixed;
+ bottom:16px;
+ right:25px;
+ z-index:100;
+ display:flex;
+ gap:10px;
+}
+
+button{
+ border:0;
+ background:var(--rose-dark);
+ color:white;
+ padding:12px 20px;
+ border-radius:30px;
+ cursor:pointer;
+ font-size:15px;
+}
+
+button:hover{
+ opacity:.85;
+}
+
+.progress{
+ position:fixed;
+ top:0;
+ left:0;
+ height:6px;
+ width:0;
+ background:var(--rose-dark);
+ z-index:100;
+ transition:width .3s;
+}
+
+.chart{
+ width:100%;
+ height:auto;
+ max-height:350px;
+}
+
+.chart text{
+ fill:var(--text);
+ font-family:Arial;
+}
+
+.timeline{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+}
+
+.step{
+ display:flex;
+ gap:18px;
+ align-items:center;
+ background:white;
+ padding:15px 20px;
+ border-radius:16px;
+}
+
+.circle{
+ min-width:42px;
+ height:42px;
+ border-radius:50%;
+ background:var(--lav);
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+}
+
+.hero-decoration{
+ font-size:clamp(60px,10vw,120px);
+ text-align:center;
+}
+
+.option{
+ height:100%;
+ display:flex;
+ flex-direction:column;
+}
+
+.option h3{
+ color:var(--rose-dark);
+}
+
+.option .bottom{
+ margin-top:auto;
+ padding-top:20px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:16px;
+}
+
+th,td{
+ padding:13px;
+ text-align:left;
+ border-bottom:1px solid #E9DDE8;
+}
+
+th{
+ color:var(--rose-dark);
+}
+
+.note{
+ border-left:5px solid var(--rose);
+ padding:15px 20px;
+ background:#fff;
+ border-radius:10px;
+}
+
+@media(max-width:800px){
+ .slide{padding:5vh 5vw 12vh}
+ .grid,.grid3,.columns{grid-template-columns:1fr}
+ .footer{left:5vw;right:5vw}
+ .controls{right:10px;bottom:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- 1 PORTADA -->
+<section class="slide active">
+
+<div class="eyebrow">Propuesta gerencial | Business Intelligence</div>
+
+<div class="columns">
+
+<div>
+<h1>Sabor de<br>Altura</h1>
+
+<p class="bigquote">
+Decisiones más inteligentes.
+Una operación mejor organizada.
+</p>
+
+<p>
+Propuesta de planificación, analítica
+y gestión del cambio.
+</p>
+
+<div class="tag">Compras</div>
+<div class="tag">Producción</div>
+<div class="tag">Ventas</div>
+<div class="tag">Planificación</div>
+</div>
+
+<div class="hero-decoration">
+🧁
+</div>
+
+</div>
+
+<div class="footer">
+<span>Business Intelligence II</span>
+<span>01 / 12</span>
+</div>
+
+</section>
+
+<!-- 2 SITUACIÓN -->
+<section class="slide">
+
+<div class="eyebrow">01 | Contexto</div>
+
+<h2>Una operación donde todo está conectado</h2>
+
+<div class="grid3">
+
+<div class="card rose">
+<h3>🛒 Compras</h3>
+<p>
+Disponibilidad de materias primas,
+proveedores y reposición.
+</p>
+</div>
+
+<div class="card lav">
+<h3>🧁 Producción</h3>
+<p>
+Preparación, cantidades, recetas
+y capacidad de cocina.
+</p>
+</div>
+
+<div class="card mint">
+<h3>🤍 Atención</h3>
+<p>
+Pedidos, disponibilidad, servicio
+y comunicación con clientes.
+</p>
+</div>
+
+</div>
+
+<p class="bigquote">
+Una decisión en un área puede afectar
+directamente a las demás.
+</p>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>02 / 12</span>
+</div>
+
+</section>
+
+<!-- 3 PROBLEMA -->
+<section class="slide">
+
+<div class="eyebrow">02 | El desafío</div>
+
+<h2>¿Qué necesitamos mejorar?</h2>
+
+<div class="grid">
+
+<div class="card peach">
+<h3>📦 Abastecimiento</h3>
+<p>
+Comprar sin suficiente visibilidad
+de la demanda puede generar
+desequilibrios en los insumos.
+</p>
+</div>
+
+<div class="card rose">
+<h3>🍰 Producción</h3>
+<p>
+Una planificación incorrecta puede
+generar exceso o falta de productos.
+</p>
+</div>
+
+<div class="card lav">
+<h3>📊 Información</h3>
+<p>
+Los registros necesitan estar
+organizados y conectados.
+</p>
+</div>
+
+<div class="card mint">
+<h3>👥 Coordinación</h3>
+<p>
+Compras, cocina y atención
+necesitan trabajar con una
+misma planificación.
+</p>
+</div>
+
+</div>
+
+<div class="note">
+<strong>Objetivo:</strong> utilizar información
+para anticiparnos, organizar el trabajo
+y respaldar decisiones.
+</div>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>03 / 12</span>
+</div>
+
+</section>
+
+<!-- 4 ESTADO INICIAL -->
+<section class="slide">
+
+<div class="eyebrow">03 | Estado inicial</div>
+
+<h2>La planificación ya tiene una estructura</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Épicas identificadas</h3>
+
+<p>
+<span class="badge rose">E1</span>
+Compras de temporada
+</p>
+
+<p>
+<span class="badge peach">E2</span>
+Producción en cocina
+</p>
+
+<p>
+<span class="badge lav">E3</span>
+Personal y atención
+</p>
+
+<p>
+<span class="badge rose">E4</span>
+Promociones de Fin de Año
+</p>
+
+<p>
+<span class="badge peach">E5</span>
+Registro y Reportes de Venta
+</p>
+
+
+</div>
+
+<div class="card mint">
+<h3>Plan de 3 sprints</h3>
+
+<p><strong>Sprint 1</strong><br>
+30/11 – 13/12</p>
+
+<p><strong>Sprint 2</strong><br>
+14/12 – 27/12</p>
+
+<p><strong>Sprint 3</strong><br>
+28/12 – 10/01</p>
+</div>
+
+</div>
+
+<p>
+El tablero inicial representa la planificación
+previa a la decisión gerencial.
+</p>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>04 / 12</span>
+</div>
+
+</section>
+
+<!-- 5 INDICADORES -->
+<section class="slide">
+
+<div class="eyebrow">04 | Información</div>
+
+<h2>¿Qué necesitamos medir?</h2>
+
+<div class="grid3">
+
+<div class="card rose">
+<div class="kpi">Ventas</div>
+<div class="kpi-label">
+Ingresos y unidades vendidas
+</div>
+</div>
+
+<div class="card lav">
+<div class="kpi">Producción</div>
+<div class="kpi-label">
+Planificado frente a realizado
+</div>
+</div>
+
+<div class="card mint">
+<div class="kpi">Desperdicio</div>
+<div class="kpi-label">
+Cantidad y proporción
+</div>
+</div>
+
+<div class="card peach">
+<div class="kpi">Pedidos</div>
+<div class="kpi-label">
+Pedidos anticipados y entregados
+</div>
+</div>
+
+<div class="card">
+<div class="kpi">Compras</div>
+<div class="kpi-label">
+Consumo y disponibilidad
+</div>
+</div>
+
+<div class="card">
+<div class="kpi">Capacidad</div>
+<div class="kpi-label">
+Personal y carga operativa
+</div>
+</div>
+
+</div>
+
+<div class="note">
+Estos indicadores se medirán cuando
+se disponga de registros consistentes.
+</div>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>05 / 12</span>
+</div>
+
+</section>
+
+<!-- 6 POWER BI -->
+<section class="slide">
+
+<div class="eyebrow">05 | Propuesta BI</div>
+
+<h2>Un tablero para tomar decisiones</h2>
+
+<div class="grid">
+
+<div class="card rose">
+<h3>01 | Resumen</h3>
+<p>
+Ventas, producción, desperdicio
+y pedidos.
+</p>
+</div>
+
+<div class="card lav">
+<h3>02 | Demanda</h3>
+<p>
+Productos, tendencias y
+pronóstico.
+</p>
+</div>
+
+<div class="card mint">
+<h3>03 | Compras</h3>
+<p>
+Consumo, insumos y
+necesidades de reposición.
+</p>
+</div>
+
+<div class="card peach">
+<h3>04 | Operaciones</h3>
+<p>
+Tickets, fechas, responsables
+y prioridades.
+</p>
+</div>
+
+</div>
+
+<p class="bigquote">
+La información debe convertirse
+en acciones.
+</p>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>06 / 12</span>
+</div>
+
+</section>
+
+<!-- 7 PRONÓSTICO -->
+<section class="slide">
+
+<div class="eyebrow">06 | Análisis predictivo</div>
+
+<h2>Anticipar la demanda</h2>
+
+<div class="columns">
+
+<div>
+
+<h3>Propuesta</h3>
+
+<ul>
+<li>Pronóstico semanal por producto.</li>
+<li>Promedio móvil de 3 semanas.</li>
+<li>Comparación con línea base ingenua.</li>
+<li>Evaluación con MAE.</li>
+<li>Validación temporal.</li>
+</ul>
+
+</div>
+
+<div class="card lav">
+
+<h3>Proceso</h3>
+
+<div class="timeline">
+
+<div class="step">
+<div class="circle">1</div>
+<div>Registrar ventas</div>
+</div>
+
+<div class="step">
+<div class="circle">2</div>
+<div>Validar información</div>
+</div>
+
+<div class="step">
+<div class="circle">3</div>
+<div>Pronosticar</div>
+</div>
+
+<div class="step">
+<div class="circle">4</div>
+<div>Evaluar error</div>
+</div>
+
+<div class="step">
+<div class="circle">5</div>
+<div>Planificar</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="small">
+El modelo es una referencia para la planificación,
+no una garantía de demanda.
+</p>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>07 / 12</span>
+</div>
+
+</section>
+
+
+<!-- 9 DATOS -->
+<section class="slide">
+
+<div class="eyebrow">08 | Arquitectura</div>
+
+<h2>Información centralizada</h2>
+
+<div class="timeline">
+
+<div class="step">
+<div class="circle">1</div>
+<div><strong>Registro:</strong> ventas, pedidos y operaciones.</div>
+</div>
+
+<div class="step">
+<div class="circle">2</div>
+<div><strong>Base de datos:</strong> almacenamiento estructurado.</div>
+</div>
+
+<div class="step">
+<div class="circle">3</div>
+<div><strong>Validación:</strong> calidad y consistencia.</div>
+</div>
+
+<div class="step">
+<div class="circle">4</div>
+<div><strong>Power BI:</strong> análisis e indicadores.</div>
+</div>
+
+<div class="step">
+<div class="circle">5</div>
+<div><strong>Gerencia:</strong> decisiones.</div>
+</div>
+
+<div class="step">
+<div class="circle">6</div>
+<div><strong>Trello:</strong> ejecución y seguimiento.</div>
+</div>
+
+</div>
+
+<div class="note">
+Propuesta: base relacional como PostgreSQL
+o SQL Server. La infraestructura debe
+ser proporcional al volumen del negocio.
+</div>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>09 / 12</span>
+</div>
+
+</section>
+
+<!-- 10 IMPLEMENTACION -->
+<section class="slide">
+
+<div class="eyebrow">09 | Gestión del cambio</div>
+
+<h2>Implementar sin interrumpir la operación</h2>
+
+<div class="grid3">
+
+<div class="card rose">
+<h3>Compras</h3>
+<p>
+Revisión de insumos
+y abastecimiento.
+</p>
+</div>
+
+<div class="card lav">
+<h3>Cocina</h3>
+<p>
+Producción, registro
+y desperdicio.
+</p>
+</div>
+
+<div class="card mint">
+<h3>Atención</h3>
+<p>
+Pedidos, ventas
+y disponibilidad.
+</p>
+</div>
+
+</div>
+
+<div class="timeline">
+
+<div class="step">
+<div class="circle">1</div>
+<div>Presentar y explicar la propuesta</div>
+</div>
+
+<div class="step">
+<div class="circle">2</div>
+<div>Capacitar en los registros</div>
+</div>
+
+<div class="step">
+<div class="circle">3</div>
+<div>Ejecutar un piloto</div>
+</div>
+
+<div class="step">
+<div class="circle">4</div>
+<div>Revisar resultados y ajustar</div>
+</div>
+
+</div>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>10 / 12</span>
+</div>
+
+</section>
+
+<!-- 11 DECISION -->
+<section class="slide">
+
+<div class="eyebrow">10 | Decisión gerencial</div>
+
+<h2>¿Qué iniciativa priorizamos?</h2>
+
+<div class="grid3">
+
+<div class="card rose option">
+
+<h3>A</h3>
+<h3>Control de desperdicio</h3>
+
+<p>
+Registrar producción, ventas
+y desperdicio por producto.
+</p>
+
+<div class="bottom">
+<span class="badge rose">Cocina + Compras</span>
+</div>
+
+</div>
+
+<div class="card lav option">
+
+<h3>B</h3>
+<h3>Pedidos anticipados</h3>
+
+<p>
+Organizar producción y compras
+en función de pedidos confirmados.
+</p>
+
+<div class="bottom">
+<span class="badge lav">Atención + Cocina</span>
+</div>
+
+</div>
+
+<div class="card mint option">
+
+<h3>C</h3>
+<h3>Turnos y capacidad</h3>
+
+<p>
+Ajustar la organización del
+personal a la carga operativa.
+</p>
+
+<div class="bottom">
+<span class="badge mint">Personal + Cocina</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+<span>Sabor de Altura</span>
+<span>11 / 12</span>
+</div>
+
+</section>
+
+<!-- 12 CIERRE -->
+<section class="slide">
+
+<div class="eyebrow">11 | Recomendación</div>
+
+<h2>Comenzar con un piloto de control de desperdicio</h2>
+
+<div class="card mint">
+
+<p class="bigquote">
+Registrar. Analizar. Ajustar.
+</p>
+
+<p>
+Una primera etapa de registro consistente
+permitirá construir evidencia para mejorar
+la planificación de compras y producción.
+</p>
+
+</div>
+
+<h3>Resultados esperados</h3>
+
+<ul>
+<li>Mayor visibilidad de producción y ventas.</li>
+<li>Identificación de diferencias operativas.</li>
+<li>Mejor coordinación entre cocina y compras.</li>
+<li>Datos para ajustar futuras estimaciones.</li>
+</ul>
+
+<div class="hero-decoration">
+🌷
+</div>
+
+<p>
+<strong>Sabor de Altura</strong><br>
+Una operación organizada empieza
+con decisiones respaldadas por información.
+</p>
+
+<div class="footer">
+<span>Business Intelligence II</span>
+<span>12 / 12</span>
+</div>
+
+</section>
+
+<div class="controls">
+<button onclick="prev()">←</button>
+<button onclick="next()">→</button>
+<button onclick="full()">⛶</button>
+</div>
+
+<script>
+
+const slides=document.querySelectorAll('.slide');
+let current=0;
+
+function show(i){
+ current=Math.max(0,Math.min(i,slides.length-1));
+ slides.forEach((s,index)=>{
+  s.classList.toggle('active',index===current);
+ });
+ document.getElementById('progress').style.width=
+ ((current+1)/slides.length*100)+'%';
+}
+
+function next(){
+ show(current+1);
+}
+
+function prev(){
+ show(current-1);
+}
+
+function full(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen();
+ }else{
+  document.exitFullscreen();
+ }
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key===' '){
+  next();
+ }
+ if(e.key==='ArrowLeft'){
+  prev();
+ }
+ if(e.key==='Home'){
+  show(0);
+ }
+ if(e.key==='End'){
+  show(slides.length-1);
+ }
+});
+
+show(0);
+
+</script>
+
+</body>
+</html>
